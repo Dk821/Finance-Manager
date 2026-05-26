@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Income{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Income Sources</h1>
+        <p class="text-muted">Track all your income streams in one place</p>
+    </div>
+    <button class="btn btn-primary btn-glow" data-bs-toggle="modal" data-bs-target="#incomeModal">
+        <i class="bi bi-plus-lg"></i> Add Income Source
+    </button>
+</div>
+
+<!-- Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="stat-card stat-income">
+            <div class="stat-icon"><i class="bi bi-cash-coin"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Total Monthly Income</span>
+                <span class="stat-value" id="totalMonthlyIncome">₹0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card stat-savings">
+            <div class="stat-icon"><i class="bi bi-diagram-3-fill"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Active Sources</span>
+                <span class="stat-value" id="totalIncomeSources">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Income Cards -->
+<div class="row g-4" id="incomeCards">
+    <div class="col-12 text-center text-muted py-4" id="noIncome">
+        <i class="bi bi-cash-coin display-4"></i>
+        <p class="mt-2">No income sources added. Click "Add Income Source" to start tracking!</p>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="incomeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal">
+            <div class="modal-header border-0">
+                <h5 class="modal-title"><i class="bi bi-cash-coin"></i> Add Income Source</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="incName" placeholder="Source Name" required>
+                    <label>Source Name (e.g. Salary, Freelance)</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="incAmount" step="0.01" min="0" placeholder="Amount"
+                        required>
+                    <label>Amount (₹)</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <select class="form-select" id="incFrequency">
+                        <option value="monthly">Monthly</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="yearly">Yearly</option>
+                        <option value="one-time">One-time</option>
+                    </select>
+                    <label>Frequency</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="date" class="form-control" id="incDate" placeholder="Date">
+                    <label>Date Received (optional)</label>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary btn-glow" onclick="saveIncomeSource()">
+                    <i class="bi bi-check-lg"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', loadIncomeSources);
+</script>
+{% endblock %}

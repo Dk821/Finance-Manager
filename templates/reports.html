@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Reports & Analytics</h1>
+        <p class="text-muted">Detailed breakdown of your financial activity</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/api/export/csv" class="btn btn-outline-success">
+            <i class="bi bi-download"></i> Export CSV
+        </a>
+    </div>
+</div>
+
+<!-- Report Type Tabs -->
+<ul class="nav nav-pills mb-4 gap-2">
+    <li><button class="btn btn-outline-primary active" id="btnMonthly"
+            onclick="switchReport('monthly')">Monthly</button></li>
+    <li><button class="btn btn-outline-primary" id="btnYearly" onclick="switchReport('yearly')">Yearly</button></li>
+</ul>
+
+<!-- Month/Year Selector -->
+<div class="glass-card mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3" id="monthSelector">
+            <label class="form-label">Month</label>
+            <select class="form-select" id="reportMonth">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Year</label>
+            <input type="number" class="form-control" id="reportYear" value="2026" min="2020" max="2030">
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100" onclick="loadReport()"><i class="bi bi-search"></i> Generate</button>
+        </div>
+    </div>
+</div>
+
+<!-- Report Summary -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card stat-expense">
+            <div class="stat-icon"><i class="bi bi-receipt-cutoff"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Total Spent</span>
+                <span class="stat-value" id="reportTotal">₹0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-income">
+            <div class="stat-icon"><i class="bi bi-wallet2"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Income</span>
+                <span class="stat-value" id="reportIncome">₹0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-savings">
+            <div class="stat-icon"><i class="bi bi-graph-up"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Savings Rate</span>
+                <span class="stat-value" id="reportSavingsRate">0%</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-balance">
+            <div class="stat-icon"><i class="bi bi-tags-fill"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Categories</span>
+                <span class="stat-value" id="reportCatCount">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-4 mb-4" id="reportCharts">
+    <div class="col-lg-5">
+        <div class="glass-card">
+            <h5 class="card-title"><i class="bi bi-pie-chart-fill text-primary"></i> <span id="chartTitle1">Category
+                    Breakdown</span></h5>
+            <div class="chart-container"><canvas id="reportCatChart"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="glass-card">
+            <h5 class="card-title"><i class="bi bi-bar-chart-fill text-info"></i> <span id="chartTitle2">Daily
+                    Spending</span></h5>
+            <div class="chart-container-wide"><canvas id="reportBarChart"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Merchants (monthly only) -->
+<div class="glass-card mb-4" id="topMerchantsCard">
+    <h5 class="card-title"><i class="bi bi-shop text-warning"></i> Top Merchants</h5>
+    <div id="topMerchants">
+        <p class="text-muted">No data</p>
+    </div>
+</div>
+
+<!-- Category Table -->
+<div class="glass-card">
+    <h5 class="card-title"><i class="bi bi-table text-success"></i> Category Details</h5>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Transactions</th>
+                    <th>% of Total</th>
+                </tr>
+            </thead>
+            <tbody id="reportCatTable">
+                <tr>
+                    <td colspan="4" class="text-center text-muted">No data</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const d = new Date();
+        document.getElementById('reportMonth').value = d.getMonth() + 1;
+        document.getElementById('reportYear').value = d.getFullYear();
+        loadReport();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Savings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Savings Goals</h1>
+        <p class="text-muted">Set goals and track your savings progress</p>
+    </div>
+    <button class="btn btn-primary btn-glow" data-bs-toggle="modal" data-bs-target="#savingModal"
+        onclick="resetSavingForm()">
+        <i class="bi bi-plus-lg"></i> New Goal
+    </button>
+</div>
+
+<!-- Savings Overview -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card stat-savings">
+            <div class="stat-icon"><i class="bi bi-piggy-bank-fill"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Total Saved</span>
+                <span class="stat-value" id="totalSaved">₹0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-income">
+            <div class="stat-icon"><i class="bi bi-bullseye"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Total Target</span>
+                <span class="stat-value" id="totalTarget">₹0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-balance">
+            <div class="stat-icon"><i class="bi bi-trophy-fill"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Active Goals</span>
+                <span class="stat-value" id="activeGoals">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Savings Cards Grid -->
+<div class="row g-4" id="savingsCards">
+    <div class="col-12 text-center text-muted py-4" id="noSavings">
+        <i class="bi bi-piggy-bank display-4"></i>
+        <p class="mt-2">No savings goals yet. Click "New Goal" to start saving!</p>
+    </div>
+</div>
+
+<!-- Add/Edit Saving Modal -->
+<div class="modal fade" id="savingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="savingModalTitle"><i class="bi bi-piggy-bank-fill"></i> New Savings Goal
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="savingId">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="savGoalName" placeholder="Goal Name" required>
+                    <label for="savGoalName">Goal Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="savTarget" step="0.01" min="0" placeholder="Target"
+                        required>
+                    <label for="savTarget">Target Amount (₹)</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="savCurrent" step="0.01" min="0" placeholder="Current"
+                        value="0">
+                    <label for="savCurrent">Current Amount (₹)</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="date" class="form-control" id="savDeadline" placeholder="Deadline">
+                    <label for="savDeadline">Deadline (optional)</label>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary btn-glow" onclick="saveSaving()">
+                    <i class="bi bi-check-lg"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        loadSavings();
+    });
+</script>
+{% endblock %}

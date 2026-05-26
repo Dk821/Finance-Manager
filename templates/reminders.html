@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Bill Reminders{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Bill Reminders</h1>
+        <p class="text-muted">Never miss a payment deadline again</p>
+    </div>
+    <button class="btn btn-primary btn-glow" data-bs-toggle="modal" data-bs-target="#reminderModal">
+        <i class="bi bi-plus-lg"></i> Add Reminder
+    </button>
+</div>
+
+<!-- Filter Tabs -->
+<ul class="nav nav-pills mb-4 gap-2" id="reminderTabs">
+    <li><button class="btn btn-outline-primary active" onclick="filterReminders('all', this)">All</button></li>
+    <li><button class="btn btn-outline-warning" onclick="filterReminders('upcoming', this)">Upcoming</button></li>
+    <li><button class="btn btn-outline-danger" onclick="filterReminders('overdue', this)">Overdue</button></li>
+    <li><button class="btn btn-outline-success" onclick="filterReminders('paid', this)">Paid</button></li>
+</ul>
+
+<!-- Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card stat-expense">
+            <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Due This Month</span>
+                <span class="stat-value" id="reminderDue">₹0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-savings">
+            <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Paid</span>
+                <span class="stat-value" id="reminderPaid">0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-balance">
+            <div class="stat-icon"><i class="bi bi-clock-fill"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Pending</span>
+                <span class="stat-value" id="reminderPending">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reminders List -->
+<div class="glass-card">
+    <div id="remindersList">
+        <p class="text-center text-muted py-4">Loading reminders...</p>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="reminderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal">
+            <div class="modal-header border-0">
+                <h5 class="modal-title"><i class="bi bi-bell-fill"></i> Add Bill Reminder</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="remTitle" placeholder="Title" required>
+                    <label>Bill Title</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="remAmount" step="0.01" min="0" placeholder="Amount"
+                        required>
+                    <label>Amount (₹)</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="date" class="form-control" id="remDueDate" required>
+                    <label>Due Date</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <select class="form-select" id="remCategory">
+                        <option value="Bills">📄 Bills</option>
+                        <option value="Entertainment">🎬 Entertainment</option>
+                        <option value="Education">📚 Education</option>
+                        <option value="Health">🏥 Health</option>
+                        <option value="Others">📦 Others</option>
+                    </select>
+                    <label>Category</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <textarea class="form-control" id="remNotes" placeholder="Notes" style="height:80px"></textarea>
+                    <label>Notes (optional)</label>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary btn-glow" onclick="saveReminder()">
+                    <i class="bi bi-check-lg"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => loadReminders('all'));
+</script>
+{% endblock %}

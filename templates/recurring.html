@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Subscriptions{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Subscriptions & Recurring</h1>
+        <p class="text-muted">Track your recurring expenses and subscriptions</p>
+    </div>
+    <button class="btn btn-primary btn-glow" data-bs-toggle="modal" data-bs-target="#recurringModal"
+        onclick="resetRecurringForm()">
+        <i class="bi bi-plus-lg"></i> Add Subscription
+    </button>
+</div>
+
+<!-- Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card stat-expense">
+            <div class="stat-icon"><i class="bi bi-arrow-repeat"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Monthly Recurring</span>
+                <span class="stat-value" id="recurringTotal">₹0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-income">
+            <div class="stat-icon"><i class="bi bi-hash"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Active Subscriptions</span>
+                <span class="stat-value" id="recurringCount">0</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-balance">
+            <div class="stat-icon"><i class="bi bi-calendar-event"></i></div>
+            <div class="stat-info">
+                <span class="stat-label">Next Due</span>
+                <span class="stat-value" id="recurringNextDue" style="font-size:1rem">—</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cards Grid -->
+<div class="row g-4" id="recurringCards">
+    <div class="col-12 text-center text-muted py-4" id="noRecurring">
+        <i class="bi bi-arrow-repeat display-4"></i>
+        <p class="mt-2">No subscriptions yet. Add your recurring expenses to track them!</p>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="recurringModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-modal">
+            <div class="modal-header border-0">
+                <h5 class="modal-title"><i class="bi bi-arrow-repeat"></i> Add Subscription</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="recName" placeholder="Name" required>
+                    <label>Subscription Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="recAmount" step="0.01" min="0" placeholder="Amount"
+                        required>
+                    <label>Amount (₹)</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <select class="form-select" id="recCategory">
+                        <option value="Bills">📄 Bills</option>
+                        <option value="Entertainment">🎬 Entertainment</option>
+                        <option value="Education">📚 Education</option>
+                        <option value="Health">🏥 Health</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Others">📦 Others</option>
+                    </select>
+                    <label>Category</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <select class="form-select" id="recFrequency">
+                        <option value="monthly">Monthly</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                    <label>Frequency</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="date" class="form-control" id="recNextDue" required>
+                    <label>Next Due Date</label>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary btn-glow" onclick="saveRecurring()">
+                    <i class="bi bi-check-lg"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', loadRecurring);
+</script>
+{% endblock %}
